@@ -1,0 +1,124 @@
+
+<section class="cart-page">
+
+  <div class="cart-heading">
+    <p>YOUR SHOPPING BAG</p>
+    <h1>Shopping Cart</h1>
+    <span>Review your selected mirror collection.</span>
+  </div>
+
+  <div class="cart-container">
+
+    @if (cartItems.length > 0) {
+
+      <div class="cart-products">
+
+        @for (product of cartItems; track product.id) {
+
+          <div class="cart-product">
+
+            <div class="cart-product-image">
+              <i class="bi bi-image"></i>
+            </div>
+
+            <div class="cart-product-info">
+
+              <h3>{{ product.name }}</h3>
+
+              <p>₹{{ product.price | number:'1.0-0' }}</p>
+
+              <div class="quantity-control">
+
+                <button
+                  type="button"
+                  (click)="decreaseQuantity(product)">
+                  −
+                </button>
+
+                <span>{{ product.quantity }}</span>
+
+                <button
+                  type="button"
+                  (click)="increaseQuantity(product)">
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="cart-product-total">
+
+              <h3>
+                ₹{{ product.price * product.quantity | number:'1.0-0' }}
+              </h3>
+
+              <button
+                class="remove-btn"
+                type="button"
+                (click)="removeProduct(product.id)">
+                <i class="bi bi-trash"></i>
+                Remove
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- CART SUMMARY -->
+      <div class="cart-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>₹{{ grandTotal | number:'1.0-0' }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span>Free</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>₹{{ grandTotal | number:'1.0-0' }}</strong>
+        </div>
+
+        <!-- WORKING CHECKOUT LINK -->
+        <a routerLink="/checkout" class="checkout-btn">
+          PROCEED TO CHECKOUT
+        </a>
+
+        <a routerLink="/products" class="continue-shopping">
+          ← Continue Shopping
+        </a>
+
+      </div>
+
+    } @else {
+
+      <!-- EMPTY CART -->
+      <div class="empty-cart">
+
+        <i class="bi bi-cart-x"></i>
+
+        <h2>Your Cart is Empty</h2>
+
+        <p>You haven't added any mirrors to your cart yet.</p>
+
+        <a routerLink="/products" class="shop-btn">
+          EXPLORE MIRRORS
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

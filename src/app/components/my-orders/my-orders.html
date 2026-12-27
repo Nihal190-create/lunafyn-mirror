@@ -1,0 +1,96 @@
+
+<section class="my-orders-section">
+  <div class="orders-container">
+
+    <div class="orders-heading">
+      <h1>My Orders</h1>
+      <p>Track and manage your LUNAFYN purchases.</p>
+    </div>
+
+    @if (isLoading) {
+      <div class="orders-message">
+        Loading your orders...
+      </div>
+    }
+
+    @if (!isLoading && errorMessage) {
+      <div class="orders-message error">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (!isLoading && !errorMessage && orders.length === 0) {
+      <div class="empty-orders">
+        <h2>No Orders Yet</h2>
+        <p>You haven't placed any orders yet.</p>
+        <a routerLink="/">Continue Shopping</a>
+      </div>
+    }
+
+    @if (!isLoading && !errorMessage && orders.length > 0) {
+
+      @for (order of orders; track order.orderId) {
+
+        <div class="order-card">
+
+          <div class="order-header">
+            <div>
+              <span class="order-label">ORDER ID</span>
+              <h3>#{{ order.orderId }}</h3>
+            </div>
+
+            <div class="order-status">
+              {{ order.orderStatus }}
+            </div>
+          </div>
+
+          <div class="order-info">
+            <p>
+              <strong>Order Date:</strong>
+              {{ order.createdAt | date:'dd MMM yyyy, hh:mm a' }}
+            </p>
+
+            <p>
+              <strong>Payment:</strong>
+              {{ order.paymentStatus }}
+            </p>
+
+            <p>
+              <strong>Delivery Address:</strong>
+              {{ order.address }}, {{ order.city }} - {{ order.pincode }}
+            </p>
+          </div>
+
+          <div class="order-items">
+
+            @for (item of order.items; track item.productId) {
+              <div class="order-item">
+
+                <div>
+                  <h4>{{ item.productName }}</h4>
+                  <p>Quantity: {{ item.quantity }}</p>
+                </div>
+
+                <div class="item-price">
+                  ₹{{ item.subtotal | number:'1.0-2' }}
+                </div>
+
+              </div>
+            }
+
+          </div>
+
+          <div class="order-footer">
+            <span>Total Amount</span>
+            <strong>₹{{ order.totalAmount | number:'1.0-2' }}</strong>
+          </div>
+
+        </div>
+
+      }
+
+    }
+
+  </div>
+</section>
+

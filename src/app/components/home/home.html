@@ -1,0 +1,286 @@
+
+<!-- =================================
+     LUNAFYN HOME PAGE
+     COMPLETE FINAL HTML
+================================= -->
+
+<!-- HOME HERO SECTION -->
+<section class="home-hero">
+  <div class="hero-content">
+    <p class="hero-subtitle">WELCOME TO LUNAFYN</p>
+    <h1>Reflect Your Style<br>With Elegance</h1>
+    <p class="hero-description">
+      Discover beautiful mirrors that bring elegance
+      and luxury to your home.
+    </p>
+    <a routerLink="/products" class="shop-btn">
+      SHOP NOW <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<!-- SHOP BY CATEGORY -->
+<section class="category-section">
+  <div class="category-heading">
+    <p>EXPLORE OUR COLLECTION</p>
+    <h2>Shop By Category</h2>
+    <span>Find the perfect mirror for your space.</span>
+  </div>
+
+  <div class="category-container">
+    <div class="category-card">
+      <div class="category-image">
+        <img src="/Images/Unique%20pattern%20mirror.jpeg" alt="Wall Mirrors">
+      </div>
+      <h3>Wall Mirrors</h3>
+      <a routerLink="/products">Explore Now →</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-image">
+        <img src="/Images/Lighting%20circle%20mirror.jpeg" alt="LED Mirrors">
+      </div>
+      <h3>LED Mirrors</h3>
+      <a routerLink="/products">Explore Now →</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-image">
+        <img src="/Images/Big%20size%20mirror.jpeg" alt="Full Length Mirrors">
+      </div>
+      <h3>Full Length Mirrors</h3>
+      <a routerLink="/products">Explore Now →</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-image">
+        <img src="/Images/rounded%20mirror.jpeg" alt="Decorative Mirrors">
+      </div>
+      <h3>Decorative Mirrors</h3>
+      <a routerLink="/products">Explore Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-products">
+  <div class="featured-heading">
+    <p>OUR BEST COLLECTION</p>
+    <h2>Featured Mirrors</h2>
+    <span>Discover our most loved mirror designs.</span>
+  </div>
+
+  <div class="product-container">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/Images/Table%20classy%20wall%20mirror.jpeg" alt="Table Classy Wall Mirror">
+      </div>
+      <div class="product-info">
+        <h3>Table Classy Wall Mirror</h3>
+        <div class="rating">★★★★★</div>
+        <p class="product-price">₹2,499</p>
+        <button type="button" (click)="addToCart(products[0])">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/Images/Oval%20mirror.jpeg" alt="Oval Mirror">
+      </div>
+      <div class="product-info">
+        <h3>Oval Mirror</h3>
+        <div class="rating">★★★★★</div>
+        <p class="product-price">₹4,999</p>
+        <button type="button" (click)="addToCart(products[1])">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/Images/office%20mirror.jpeg" alt="Office Mirror">
+      </div>
+      <div class="product-info">
+        <h3>Office Mirror</h3>
+        <div class="rating">★★★★★</div>
+        <p class="product-price">₹5,499</p>
+        <button type="button" (click)="addToCart(products[2])">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/Images/Wooden%20mirror.jpeg" alt="Wooden Mirror">
+      </div>
+      <div class="product-info">
+        <h3>Wooden Mirror</h3>
+        <div class="rating">★★★★★</div>
+        <p class="product-price">₹3,499</p>
+        <button type="button" (click)="addToCart(products[3])">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-all-products">
+    <a routerLink="/products">VIEW ALL MIRRORS →</a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE LUNAFYN -->
+<section class="why-choose-section">
+  <div class="why-heading">
+    <p>THE LUNAFYN PROMISE</p>
+    <h2>Why Choose LUNAFYN?</h2>
+    <span>We make every reflection special.</span>
+  </div>
+
+  <div class="why-container">
+    <div class="why-card">
+      <i class="bi bi-gem"></i>
+      <h3>Premium Quality</h3>
+      <p>Beautifully crafted mirrors with premium finishing.</p>
+    </div>
+
+    <div class="why-card">
+      <i class="bi bi-shield-lock"></i>
+      <h3>Secure Payment</h3>
+      <p>Shop confidently with safe and secure payments.</p>
+    </div>
+
+    <div class="why-card">
+      <i class="bi bi-truck"></i>
+      <h3>Fast Delivery</h3>
+      <p>Get your favourite mirrors delivered to your doorstep.</p>
+    </div>
+
+    <div class="why-card">
+      <i class="bi bi-arrow-repeat"></i>
+      <h3>Easy Returns</h3>
+      <p>Enjoy a simple and convenient return experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="customer-reviews">
+  <div class="reviews-heading">
+    <p>HAPPY CUSTOMERS</p>
+    <h2>What Our Customers Say</h2>
+    <span>Experiences that reflect our quality.</span>
+  </div>
+
+  <div class="reviews-container">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "The mirror looks beautiful in my living room.
+        The design and finishing are really elegant."
+      </p>
+      <div class="review-customer">
+        <div class="customer-icon">A</div>
+        <div>
+          <h3>Aditi Sharma</h3>
+          <span>Happy Customer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "Excellent quality and a premium look.
+        It completely changed the appearance of my room."
+      </p>
+      <div class="review-customer">
+        <div class="customer-icon">R</div>
+        <div>
+          <h3>Rahul Mehta</h3>
+          <span>Happy Customer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "I love the design. The mirror looks stylish
+        and adds a lovely touch to my home."
+      </p>
+      <div class="review-customer">
+        <div class="customer-icon">P</div>
+        <div>
+          <h3>Priya Patel</h3>
+          <span>Happy Customer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================
+     LUNAFYN FOOTER
+================================= -->
+<footer class="lunafyn-footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-column footer-brand">
+      <h2>LUNAFYN</h2>
+      <p class="footer-tagline">REFLECTIONS OF ELEGANCE</p>
+      <p>
+        Discover premium mirrors designed to bring beauty,
+        elegance and sophistication to your space.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <a routerLink="/">Home</a>
+      <a routerLink="/products">Shop</a>
+      <a routerLink="/cart">My Cart</a>
+      <a routerLink="/profile">My Account</a>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="footer-column">
+      <h3>Our Categories</h3>
+      <a routerLink="/products">LED Mirrors</a>
+      <a routerLink="/products">Full Length Mirrors</a>
+      <a routerLink="/products">Decorative Mirrors</a>
+      <a routerLink="/products">Wall Mirrors</a>
+    </div>
+
+    <!-- DEMO PAYMENT -->
+    <div class="footer-column payment-column">
+      <h3>Scan & Pay</h3>
+
+      <div class="demo-qr" role="img" aria-label="Demo QR placeholder, not valid for payment">
+        <div class="qr-pattern"></div>
+        <span>DEMO</span>
+      </div>
+
+      <p class="demo-warning">
+        Demo placeholder only. Not valid for payment.
+      </p>
+
+      <p class="upi-label">UPI ID</p>
+      <p class="upi-id">nihalsingh2490-1@okaxis</p>
+
+      <p class="payment-apps">UPI Payments</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 LUNAFYN. All Rights Reserved.</p>
+    <p>Designed With Nihal♥</p>
+  </div>
+</footer>

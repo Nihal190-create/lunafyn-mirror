@@ -1,0 +1,704 @@
+
+/* =================================
+   LUNAFYN HOME PAGE
+   COMPLETE FINAL CSS
+================================= */
+
+/* =================================
+   HOME HERO BANNER
+================================= */
+
+.home-hero {
+  width: 100%;
+  height: 900px;
+  min-height: 900px;
+  background-image: url('/Images/office%20mirror.jpeg');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 650px;
+  padding: 50px;
+  color: #29251f;
+}
+
+.hero-subtitle {
+  color: #a7834b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  color: #29251f;
+  font-size: 55px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero-description {
+  color: #555;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.shop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 30px;
+  background: #a7834b;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.shop-btn:hover {
+  background: #29251f;
+  color: white;
+}
+
+/* =================================
+   COMMON SECTION HEADINGS
+================================= */
+
+.category-heading,
+.featured-heading,
+.why-heading,
+.reviews-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.category-heading > p,
+.featured-heading > p,
+.why-heading > p,
+.reviews-heading > p {
+  color: #a7834b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.category-heading h2,
+.featured-heading h2,
+.why-heading h2,
+.reviews-heading h2 {
+  color: #29251f;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.category-heading span,
+.featured-heading span,
+.why-heading span,
+.reviews-heading span {
+  color: #777;
+  font-size: 15px;
+}
+
+/* =================================
+   SHOP BY CATEGORY
+================================= */
+
+.category-section {
+  width: 100%;
+  padding: 80px 5%;
+  background: #faf9f6;
+}
+
+.category-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.category-card {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.category-image {
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  background: #f5f3ef;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.category-card:hover .category-image img {
+  transform: scale(1.05);
+}
+
+.category-card h3 {
+  color: #29251f;
+  font-size: 18px;
+  margin: 18px 0 10px;
+}
+
+.category-card a {
+  color: #a7834b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.category-card a:hover {
+  color: #29251f;
+}
+
+/* =================================
+   FEATURED PRODUCTS
+================================= */
+
+.featured-products {
+  width: 100%;
+  padding: 80px 5%;
+  background: #ffffff;
+}
+
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #eeeae3;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* FEATURED PRODUCT IMAGE */
+
+.product-image {
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  background: #f5f3ef;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
+/* PRODUCT DETAILS */
+
+.product-info {
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.product-info h3 {
+  color: #29251f;
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.rating {
+  color: #c49a50;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.product-price {
+  color: #29251f;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.product-info button {
+  width: 100%;
+  padding: 13px 10px;
+  border: none;
+  background: #29251f;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.product-info button:hover {
+  background: #a7834b;
+}
+
+/* VIEW ALL PRODUCTS */
+
+.view-all-products {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.view-all-products a {
+  display: inline-block;
+  color: #a7834b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.view-all-products a:hover {
+  color: #29251f;
+}
+
+/* =================================
+   WHY CHOOSE LUNAFYN
+================================= */
+
+.why-choose-section {
+  width: 100%;
+  padding: 80px 5%;
+  background: #faf9f6;
+}
+
+.why-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.why-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: #ffffff;
+  border: 1px solid #eeeae3;
+  transition: 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.why-card i {
+  display: inline-block;
+  color: #a7834b;
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.why-card h3 {
+  color: #29251f;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.why-card p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =================================
+   CUSTOMER REVIEWS
+================================= */
+
+.customer-reviews {
+  width: 100%;
+  padding: 80px 5%;
+  background: #ffffff;
+}
+
+.reviews-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.review-card {
+  padding: 30px;
+  background: #faf9f6;
+  border: 1px solid #eeeae3;
+}
+
+.review-stars {
+  color: #c49a50;
+  font-size: 20px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.review-text {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.review-customer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.customer-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #a7834b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.review-customer h3 {
+  color: #29251f;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.review-customer span {
+  color: #888;
+  font-size: 12px;
+}
+
+/* =================================
+   LUNAFYN FOOTER
+================================= */
+
+.lunafyn-footer {
+  width: 100%;
+  background: #29251f;
+  color: #ffffff;
+  padding: 65px 5% 0;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 45px;
+  max-width: 1400px;
+  margin: auto;
+  padding-bottom: 50px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-brand h2 {
+  color: #c49a50;
+  font-size: 32px;
+  letter-spacing: 4px;
+  margin: 0 0 8px;
+}
+
+.footer-tagline {
+  color: #c49a50 !important;
+  font-size: 10px !important;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 20px !important;
+}
+
+.footer-column h3 {
+  color: #c49a50;
+  font-size: 17px;
+  margin: 0 0 22px;
+}
+
+.footer-column p {
+  color: #c9c5bd;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+
+.footer-column a {
+  color: #c9c5bd;
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 14px;
+  transition: 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #c49a50;
+  padding-left: 5px;
+}
+
+/* DEMO QR PLACEHOLDER */
+
+.demo-qr {
+  width: 155px;
+  height: 155px;
+  background: #ffffff;
+  padding: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.qr-pattern {
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  background-image:
+    repeating-conic-gradient(
+      #171717 0% 25%,
+      #ffffff 0% 50%
+    );
+  background-size: 18px 18px;
+  opacity: 0.85;
+}
+
+.demo-qr::before,
+.demo-qr::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: #ffffff;
+  border: 7px solid #171717;
+  outline: 4px solid #ffffff;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.demo-qr::before {
+  top: 12px;
+  left: 12px;
+}
+
+.demo-qr::after {
+  bottom: 12px;
+  right: 12px;
+}
+
+.demo-qr span {
+  position: absolute;
+  z-index: 2;
+  background: #a7834b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  letter-spacing: 2px;
+}
+
+.demo-warning {
+  color: #e5b66d !important;
+  font-size: 11px !important;
+  max-width: 220px;
+}
+
+.upi-label {
+  color: #ffffff !important;
+  font-weight: 700;
+  margin-top: 12px !important;
+  margin-bottom: 3px !important;
+}
+
+.upi-id {
+  color: #c49a50 !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.payment-apps {
+  font-size: 12px !important;
+  color: #aaa49a !important;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: auto;
+  border-top: 1px solid #514a40;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  color: #aaa49a;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+  .category-container,
+  .product-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviews-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  .home-hero {
+    height: 700px;
+    min-height: 700px;
+  }
+
+  .hero-content {
+    padding: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .category-section,
+  .featured-products,
+  .why-choose-section,
+  .customer-reviews {
+    padding: 60px 5%;
+  }
+
+  .category-heading h2,
+  .featured-heading h2,
+  .why-heading h2,
+  .reviews-heading h2 {
+    font-size: 28px;
+  }
+
+  .category-image {
+    height: 240px;
+  }
+
+  .product-image {
+    height: 350px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .lunafyn-footer {
+    padding: 50px 7% 0;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero {
+    height: 550px;
+    min-height: 550px;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .category-container,
+  .product-container,
+  .why-container,
+  .reviews-container {
+    grid-template-columns: 1fr;
+  }
+
+  .category-image {
+    height: 260px;
+  }
+
+  .product-image {
+    height: 320px;
+  }
+
+  .category-heading h2,
+  .featured-heading h2,
+  .why-heading h2,
+  .reviews-heading h2 {
+    font-size: 25px;
+  }
+}

@@ -1,0 +1,24 @@
+
+/* Bootstrap CSS */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Bootstrap Icons */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Lunafyn Design Mirror Theme */
+
+:root {
+  --gold: #c49a45;
+  --dark-gold: #a67c2e;
+  --white: #ffffff;
+  --light-bg: #f8f8f8;
+  --dark: #222222;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--light-bg);
+  color: var(--dark);
+}

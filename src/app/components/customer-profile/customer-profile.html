@@ -1,0 +1,162 @@
+
+<section class="profile-section">
+
+  <div class="profile-container">
+
+    <div class="profile-heading">
+      <div class="profile-icon">
+        <i class="bi bi-person-circle"></i>
+      </div>
+
+      <h2>My Account</h2>
+      <p>Welcome to your LUNAFYN account.</p>
+    </div>
+
+    <div class="profile-card" *ngIf="customer">
+
+      <h3>Personal Information</h3>
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- VIEW PROFILE -->
+      <div *ngIf="!editMode">
+
+        <div class="profile-detail">
+          <span>Customer ID</span>
+          <strong>{{ customer.customerId }}</strong>
+        </div>
+
+        <div class="profile-detail">
+          <span>Full Name</span>
+          <strong>{{ customer.name }}</strong>
+        </div>
+
+        <div class="profile-detail">
+          <span>Email Address</span>
+          <strong>{{ customer.email }}</strong>
+        </div>
+
+        <div class="profile-detail">
+          <span>Mobile Number</span>
+          <strong>{{ customer.mobile }}</strong>
+        </div>
+
+        <div class="profile-actions">
+
+          <button
+            type="button"
+            class="edit-btn"
+            (click)="editProfile()">
+            <i class="bi bi-pencil-square"></i>
+            Edit Profile
+          </button>
+
+          <a routerLink="/my-orders" class="orders-btn">
+            <i class="bi bi-box-seam"></i>
+            My Orders
+          </a>
+
+          <a routerLink="/" class="continue-btn">
+            Continue Shopping
+          </a>
+
+          <button
+            type="button"
+            class="logout-btn"
+            (click)="logout()">
+            Logout
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- EDIT PROFILE FORM -->
+      <div *ngIf="editMode">
+
+        <h3 class="edit-heading">Edit Personal Information</h3>
+
+        <form (ngSubmit)="saveProfile()">
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              [(ngModel)]="fullName"
+              placeholder="Enter your full name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [value]="customer.email"
+              readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+
+            <input
+              type="tel"
+              id="mobile"
+              name="mobile"
+              [(ngModel)]="mobile"
+              placeholder="Enter mobile number"
+              maxlength="15"
+              required>
+          </div>
+
+          <div class="edit-actions">
+
+            <button
+              type="submit"
+              class="save-btn"
+              [disabled]="loading">
+
+              {{ loading ? 'Saving...' : 'Save Changes' }}
+
+            </button>
+
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="cancelEdit()"
+              [disabled]="loading">
+
+              Cancel
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- LOGIN REQUIRED -->
+    <div class="login-required" *ngIf="!customer">
+      <p>Please login to view your profile.</p>
+      <a routerLink="/customer/login">Login Now</a>
+    </div>
+
+  </div>
+
+</section>

@@ -1,6 +1,9 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
+# =====================================
+# LUNAFYN - GIT IGNORE
+# =====================================
+
+# Angular compiled output
 /dist
 /tmp
 /out-tsc
@@ -10,6 +13,29 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+
+# Angular cache
+/.angular/cache
+
+# Spring Boot / Maven
+**/target/
+*.log
+
+# Java
+*.class
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration containing secrets
+application-local.properties
+application-prod.properties
+application-secrets.properties
+
+# Database backups
+*.sql
 
 # IDEs and editors
 .idea/
@@ -30,8 +56,7 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
-.sass-cache/
+/.sass-cache/
 /connect.lock
 /coverage
 /libpeerconnection.log

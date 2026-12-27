@@ -1,0 +1,78 @@
+
+<section class="success-section">
+
+  <div class="success-card">
+
+    <div class="success-icon">
+      <i class="bi bi-check-lg"></i>
+    </div>
+
+    <p class="success-subtitle">LUNAFYN DESIGN MIRROR</p>
+
+    <h1>Thank You!</h1>
+
+    <h2>Your Order Has Been Placed Successfully.</h2>
+
+    <p class="success-message">
+      Thank you for shopping with LUNAFYN.
+      We appreciate your trust in us.
+    </p>
+
+    @if (order) {
+
+      <div class="order-details">
+
+        <h3>Order Details</h3>
+
+        <p>
+          Customer Name:
+          <strong>{{ order.customer.fullName }}</strong>
+        </p>
+
+        <p>
+          Email:
+          <strong>{{ order.customer.email }}</strong>
+        </p>
+
+        <p>
+          Mobile:
+          <strong>{{ order.customer.mobile }}</strong>
+        </p>
+
+        <p>
+          Delivery City:
+          <strong>{{ order.customer.city }}</strong>
+        </p>
+
+        <hr>
+
+        <h3>Ordered Products</h3>
+
+        @for (product of order.items; track product.id) {
+          <p>
+            {{ product.name }} × {{ product.quantity }}
+            <strong>
+              ₹{{ product.price * product.quantity | number:'1.0-0' }}
+            </strong>
+          </p>
+        }
+
+        <hr>
+
+        <h3 class="order-total">
+          Total Amount:
+          ₹{{ order.total | number:'1.0-0' }}
+        </h3>
+
+      </div>
+
+    }
+
+    <a routerLink="/" class="home-btn">
+      CONTINUE SHOPPING
+    </a>
+
+  </div>
+
+</section>
+

@@ -1,0 +1,107 @@
+
+<section class="products-section">
+
+  <div class="container">
+
+    <div class="products-header">
+      <p class="subtitle">EXPLORE OUR COLLECTION</p>
+
+      <h1>
+        {{ searchTerm ? 'Search Results' : 'Our Products' }}
+      </h1>
+
+      <p *ngIf="!searchTerm">
+        Discover beautiful products curated for your home.
+      </p>
+
+      <p *ngIf="searchTerm">
+        Showing results for "{{ searchTerm }}"
+        ({{ products.length }} products found)
+      </p>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="message">
+      Loading products...
+    </div>
+
+    <!-- ERROR -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+      <button (click)="loadProducts()">Try Again</button>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products-grid" *ngIf="!loading && !errorMessage">
+
+      <div class="product-card" *ngFor="let item of products">
+
+        <div class="product-image-box">
+
+          <img
+            *ngIf="item.image"
+            [src]="item.image"
+            [alt]="item.name">
+
+          <div *ngIf="!item.image" class="no-image">
+            No Image Available
+          </div>
+
+        </div>
+
+        <div class="product-details">
+
+          <span class="product-category">
+            {{ item.category }}
+          </span>
+
+          <h3>{{ item.name }}</h3>
+
+          <p class="product-description">
+            {{ item.description }}
+          </p>
+
+          <div class="product-bottom">
+
+            <span class="product-price">
+              ₹{{ item.price }}
+            </span>
+
+            <button
+              type="button"
+              class="add-cart-btn"
+              (click)="addToCart(item)">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY SEARCH RESULTS -->
+    <div
+      *ngIf="!loading && !errorMessage && products.length === 0 && searchTerm"
+      class="empty-message">
+
+      <h3>No Matching Products Found</h3>
+      <p>Try searching with another product name.</p>
+
+    </div>
+
+    <!-- NO PRODUCTS -->
+    <div
+      *ngIf="!loading && !errorMessage && products.length === 0 && !searchTerm"
+      class="empty-message">
+
+      <h3>No Products Available</h3>
+      <p>New products will be added soon.</p>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,205 @@
+
+<section class="checkout-section">
+  <div class="container">
+
+    <h1 class="checkout-title">Secure Checkout</h1>
+    <p class="checkout-subtitle">
+      Complete your details to place your order.
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-lg-7">
+        <div class="checkout-card">
+
+          <h3>Customer Information</h3>
+
+          <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="fullName"
+                placeholder="Enter your full name">
+
+              @if (checkoutForm.get('fullName')?.touched &&
+                   checkoutForm.get('fullName')?.invalid) {
+                <small class="text-danger">
+                  Full name is required.
+                </small>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter your email">
+
+              @if (checkoutForm.get('email')?.touched &&
+                   checkoutForm.get('email')?.invalid) {
+                <small class="text-danger">
+                  Please enter a valid email address.
+                </small>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Mobile Number</label>
+
+              <input
+                type="tel"
+                maxlength="10"
+                class="form-control"
+                formControlName="mobile"
+                placeholder="Enter 10 digit mobile number">
+
+              @if (checkoutForm.get('mobile')?.touched &&
+                   checkoutForm.get('mobile')?.invalid) {
+                <small class="text-danger">
+                  Enter a valid 10 digit Indian mobile number.
+                </small>
+              }
+            </div>
+
+            <h3 class="mt-4">Delivery Address</h3>
+
+            <div class="mb-3">
+              <label class="form-label">Full Address</label>
+
+              <textarea
+                class="form-control"
+                rows="3"
+                formControlName="address"
+                placeholder="House number, street, area">
+              </textarea>
+
+              @if (checkoutForm.get('address')?.touched &&
+                   checkoutForm.get('address')?.invalid) {
+                <small class="text-danger">
+                  Address is required.
+                </small>
+              }
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">City</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="city"
+                  placeholder="Enter city">
+
+                @if (checkoutForm.get('city')?.touched &&
+                     checkoutForm.get('city')?.invalid) {
+                  <small class="text-danger">
+                    City is required.
+                  </small>
+                }
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">PIN Code</label>
+
+                <input
+                  type="text"
+                  maxlength="6"
+                  class="form-control"
+                  formControlName="pincode"
+                  placeholder="Enter 6 digit PIN code">
+
+                @if (checkoutForm.get('pincode')?.touched &&
+                     checkoutForm.get('pincode')?.invalid) {
+                  <small class="text-danger">
+                    Enter a valid 6 digit PIN code.
+                  </small>
+                }
+              </div>
+
+            </div>
+
+            <button
+              type="submit"
+              class="place-order-btn"
+              [disabled]="cartItems.length === 0 || isSubmitting">
+
+              @if (isSubmitting) {
+                PLACING ORDER...
+              } @else {
+                PLACE ORDER
+              }
+
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="checkout-card order-summary">
+
+          <h3>Order Summary</h3>
+
+          @if (cartItems.length > 0) {
+
+            @for (product of cartItems; track product.id) {
+
+              <div class="summary-product">
+
+                <p>
+                  {{ product.name }}
+
+                  <span>
+                    ₹{{ (product.price * product.quantity) | number:'1.0-0' }}
+                  </span>
+                </p>
+
+                <small>Quantity: {{ product.quantity }}</small>
+
+              </div>
+
+            }
+
+            <hr>
+
+            <p>
+              Subtotal
+              <span>₹{{ subtotal | number:'1.0-0' }}</span>
+            </p>
+
+            <p>
+              Delivery
+              <span>FREE</span>
+            </p>
+
+            <hr>
+
+            <h4>
+              Total
+              <span>₹{{ grandTotal | number:'1.0-0' }}</span>
+            </h4>
+
+          } @else {
+
+            <p>Your cart is empty.</p>
+
+            <a routerLink="/cart">Continue Shopping</a>
+
+          }
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,216 @@
+
+<section class="orders-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">LUNAFYN STORE MANAGEMENT</span>
+      <h1>Orders</h1>
+      <p>Manage and track all your customer orders.</p>
+    </div>
+
+    <button class="refresh-btn"
+            (click)="refreshOrders()"
+            [disabled]="loading">
+      ↻ Refresh Orders
+    </button>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon gold">♧</div>
+      <p>Total Orders</p>
+      <h2>{{ totalOrders }}</h2>
+      <span>Orders in database</span>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">₹</div>
+      <p>Paid Revenue</p>
+      <h2>₹{{ totalRevenue | number:'1.0-2' }}</h2>
+      <span>From paid orders</span>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">◷</div>
+      <p>Pending Payments</p>
+      <h2>{{ pendingOrders }}</h2>
+      <span>Awaiting payment</span>
+    </div>
+
+  </div>
+
+  <!-- ORDERS TABLE -->
+  <div class="orders-container">
+
+    <div class="table-header">
+      <div>
+        <h2>All Orders</h2>
+        <p>View and manage customer purchases.</p>
+      </div>
+
+      <span class="order-count">
+        {{ totalOrders }} Orders
+      </span>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-message" *ngIf="loading">
+      Loading orders...
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive"
+         *ngIf="!loading && !errorMessage">
+
+      <table *ngIf="orders.length > 0">
+
+        <thead>
+          <tr>
+            <th>ORDER ID</th>
+            <th>CUSTOMER</th>
+            <th>PRODUCTS</th>
+            <th>AMOUNT</th>
+            <th>PAYMENT</th>
+            <th>ORDER STATUS</th>
+            <th>DATE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let order of orders">
+
+            <!-- ORDER ID -->
+            <td>
+              <strong>#{{ order.orderId }}</strong>
+            </td>
+
+            <!-- CUSTOMER -->
+            <td>
+              <div class="customer-name">
+                {{ order.customerName || 'Customer' }}
+              </div>
+              <small>Customer ID: {{ order.customerId }}</small>
+            </td>
+
+            <!-- PRODUCTS -->
+            <td>
+              <div class="product-list"
+                   *ngFor="let item of order.items">
+                <strong>{{ item.productName }}</strong>
+                <small>
+                  Qty: {{ item.quantity }}
+                </small>
+              </div>
+            </td>
+
+            <!-- AMOUNT -->
+            <td>
+              <strong class="amount">
+                ₹{{ order.totalAmount | number:'1.0-2' }}
+              </strong>
+            </td>
+
+            <!-- PAYMENT -->
+            <td>
+              <span class="status-badge"
+                    [ngClass]="(order.paymentStatus || 'PENDING').toLowerCase()">
+                {{ order.paymentStatus || 'PENDING' }}
+              </span>
+            </td>
+
+            <!-- ORDER STATUS -->
+            <td>
+
+              <span class="status-badge order-status"
+                    [ngClass]="(order.orderStatus || 'PLACED').toLowerCase()">
+                {{ order.orderStatus || 'PLACED' }}
+              </span>
+
+              <select
+                class="status-select"
+                [value]="order.orderStatus"
+                [disabled]="!canUpdateStatus(order) || updatingOrderId === order.orderId"
+                (change)="updateOrderStatus(order, $any($event.target).value)">
+
+                <option value="PLACED">PLACED</option>
+                <option value="PROCESSING">PROCESSING</option>
+                <option value="SHIPPED">SHIPPED</option>
+                <option value="DELIVERED">DELIVERED</option>
+                <option value="CANCELLED">CANCELLED</option>
+
+              </select>
+
+              <small *ngIf="updatingOrderId === order.orderId">
+                Updating...
+              </small>
+
+            </td>
+
+            <!-- DATE -->
+            <td>
+              {{ order.createdAt | date:'dd MMM yyyy' }}
+            </td>
+
+            <!-- ACTIONS -->
+            <td>
+
+              <button
+                class="cancel-btn"
+                *ngIf="canCancelOrder(order)"
+                [disabled]="cancellingOrderId === order.orderId"
+                (click)="cancelOrder(order)">
+
+                {{ cancellingOrderId === order.orderId ? 'Cancelling...' : 'Cancel Order' }}
+
+              </button>
+
+              <span class="cancelled-label"
+                    *ngIf="order.orderStatus === 'CANCELLED'">
+                Cancelled
+              </span>
+
+              <span class="completed-label"
+                    *ngIf="order.orderStatus === 'DELIVERED'">
+                Completed
+              </span>
+
+              <span class="shipped-label"
+                    *ngIf="order.orderStatus === 'SHIPPED'">
+                Shipped
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <!-- EMPTY ORDERS -->
+      <div class="empty-orders" *ngIf="orders.length === 0">
+        <div class="empty-icon">♧</div>
+        <h3>No Orders Yet</h3>
+        <p>Customer orders will appear here.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

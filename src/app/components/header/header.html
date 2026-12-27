@@ -1,0 +1,172 @@
+
+<header class="main-header">
+
+  <div class="container-fluid header-container">
+
+    <div class="row align-items-center">
+
+      <!-- LOGO -->
+      <div class="col-6 col-lg-3">
+        <a routerLink="/" class="brand-logo">
+          <img
+            src="/Images/lunafyn1-logo.png.png"
+            alt="LUNAFYN Design Mirror"
+            class="brand-logo-img">
+        </a>
+      </div>
+
+      <!-- DESKTOP SEARCH -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="search-box">
+
+          <input
+            type="text"
+            placeholder="Search beautiful mirrors..."
+            [value]="searchTerm"
+            (input)="updateSearch($event)"
+            (keyup.enter)="searchProducts()">
+
+          <button
+            type="button"
+            aria-label="Search"
+            (click)="searchProducts()">
+            <i class="bi bi-search"></i>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- DESKTOP ACCOUNT AND CART -->
+      <div class="col-lg-3 d-none d-lg-flex justify-content-end">
+        <div class="header-actions">
+
+          @if (customer) {
+            <div class="customer-account">
+              <a routerLink="/customer/profile" class="header-link">
+                <i class="bi bi-person-circle"></i>
+                <span>Hello, {{ customer.name }}</span>
+              </a>
+
+              <button type="button" class="logout-btn" (click)="logout()">
+                Logout
+              </button>
+            </div>
+          } @else {
+            <a routerLink="/customer/login" class="header-link">
+              <i class="bi bi-person"></i>
+              <span>Login</span>
+            </a>
+          }
+
+          <a routerLink="/cart" class="cart-link">
+            <i class="bi bi-cart3"></i>
+            <span>Shopping Cart</span>
+            <span class="cart-count">{{ cartCount }}</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- MOBILE ACCOUNT AND CART -->
+      <div class="col-6 d-lg-none">
+        <div class="header-actions">
+
+          @if (customer) {
+            <a routerLink="/customer/profile" class="header-link">
+              <i class="bi bi-person-circle"></i>
+            </a>
+          } @else {
+            <a routerLink="/customer/login" class="header-link" aria-label="Account">
+              <i class="bi bi-person"></i>
+            </a>
+          }
+
+          <a routerLink="/cart" class="cart-link" aria-label="Shopping cart">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-count">{{ cartCount }}</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MOBILE SEARCH -->
+    <div class="mobile-search d-lg-none">
+
+      <input
+        type="text"
+        placeholder="Search beautiful mirrors..."
+        [value]="searchTerm"
+        (input)="updateSearch($event)"
+        (keyup.enter)="searchProducts()">
+
+      <button
+        type="button"
+        aria-label="Search"
+        (click)="searchProducts()">
+        <i class="bi bi-search"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg navigation">
+
+    <div class="container-fluid">
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavigation"
+        aria-controls="mainNavigation"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavigation">
+
+        <ul class="navbar-nav mx-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/products">All Mirrors</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Wall Mirrors</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">LED Mirrors</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Full Length Mirrors</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Decorative Mirrors</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Offers</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+</header>

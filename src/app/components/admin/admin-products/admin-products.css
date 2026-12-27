@@ -1,0 +1,414 @@
+
+/* =================================
+   LUNAFYN ADMIN PRODUCTS MANAGEMENT
+================================= */
+
+.products-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f8f7f4;
+  color: #29251f;
+  font-family: Arial, sans-serif;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.subtitle {
+  color: #a7834b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.page-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* TOTAL PRODUCTS */
+
+.total-products {
+  background: #fff;
+  padding: 20px 30px;
+  border: 1px solid #e9e3d9;
+  border-radius: 12px;
+  min-width: 160px;
+  text-align: center;
+}
+
+.total-products span {
+  color: #777;
+  font-size: 13px;
+}
+
+.total-products h2 {
+  font-size: 30px;
+  color: #a7834b;
+  margin: 8px 0 0;
+}
+
+/* MESSAGES */
+
+.success-message,
+.error-message {
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.success-message {
+  background: #e8f5e9;
+  color: #26733a;
+  border: 1px solid #c8e6c9;
+}
+
+.error-message {
+  background: #fdecea;
+  color: #b3261e;
+  border: 1px solid #f5c6c3;
+}
+
+/* SECTION */
+
+.product-form-section,
+.products-table-section {
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #eee8df;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin: 0;
+  color: #29251f;
+}
+
+/* FORM GRID */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label,
+.image-preview-section label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #38332c;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #ddd6cb;
+  border-radius: 7px;
+  background: #fff;
+  color: #29251f;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #a7834b;
+  box-shadow: 0 0 0 3px rgba(167, 131, 75, 0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group small {
+  color: #888;
+  font-size: 12px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* IMAGE PREVIEW */
+
+.image-preview-section {
+  margin-top: 25px;
+}
+
+.image-preview {
+  width: 350px;
+  height: 550px;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #e5ded3;
+  border-radius: 10px;
+  background: #f8f7f4;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* FORM BUTTONS */
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.save-btn,
+.cancel-btn,
+.edit-btn,
+.delete-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.save-btn {
+  background: #a7834b;
+  color: #fff;
+}
+
+.save-btn:hover {
+  background: #876538;
+}
+
+.save-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #eeeae3;
+  color: #39332b;
+}
+
+.cancel-btn:hover {
+  background: #ddd6cb;
+}
+
+/* TABLE */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.products-table-section table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.products-table-section th {
+  padding: 16px 14px;
+  text-align: left;
+  background: #f7f4ef;
+  color: #6f5735;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.products-table-section td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #eee9e1;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.products-table-section tbody tr:hover {
+  background: #fcfaf7;
+}
+
+/* PRODUCT IMAGE */
+
+.product-thumbnail {
+  width: 110px;
+  height: 140px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 7px;
+  background: #f5f3ef;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+/* DESCRIPTION */
+
+.description-cell {
+  max-width: 220px;
+  color: #777;
+  line-height: 1.5;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-btn {
+  background: #efe6d7;
+  color: #76552a;
+  padding: 9px 14px;
+}
+
+.edit-btn:hover {
+  background: #e4d3b9;
+}
+
+.delete-btn {
+  background: #fce8e6;
+  color: #b3261e;
+  padding: 9px 14px;
+}
+
+.delete-btn:hover {
+  background: #f6d1cd;
+}
+
+/* LOADING AND EMPTY */
+
+.loading-message,
+.empty-message {
+  padding: 30px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .products-page {
+    padding: 25px;
+  }
+
+  .product-form-section,
+  .products-table-section {
+    padding: 22px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .products-page {
+    padding: 18px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .total-products {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .image-preview {
+    width: 320px;
+    height: 480px;
+  }
+
+  .product-thumbnail {
+    width: 95px;
+    height: 120px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .products-page {
+    padding: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 25px;
+  }
+
+  .product-form-section,
+  .products-table-section {
+    padding: 17px;
+  }
+
+  .image-preview {
+    width: 100%;
+    max-width: 320px;
+    height: 450px;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
